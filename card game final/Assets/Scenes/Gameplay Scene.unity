@@ -773,6 +773,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HandManager
   splineContainer: {fileID: 1934909323}
   cardPrefabs: {fileID: 11400000, guid: 9215e97d8f350a8499e87a48fcec97fb, type: 2}
+  outlineMaterial: {fileID: 0}
   spawnPoint: {fileID: 501330181}
   playPoint: {fileID: 496156036}
   isHuman: 0
@@ -4352,7 +4353,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6505851572861547931, guid: 9390637788043ab4996f46329650af78, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6505851572861547931, guid: 9390637788043ab4996f46329650af78, type: 3}
       propertyPath: m_Materials.Array.size
@@ -4418,6 +4419,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HandManager
   splineContainer: {fileID: 634861306}
   cardPrefabs: {fileID: 11400000, guid: 9215e97d8f350a8499e87a48fcec97fb, type: 2}
+  outlineMaterial: {fileID: 0}
   spawnPoint: {fileID: 501330181}
   playPoint: {fileID: 496156036}
   isHuman: 0
@@ -4610,6 +4612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HandManager
   splineContainer: {fileID: 1898595667}
   cardPrefabs: {fileID: 11400000, guid: 9215e97d8f350a8499e87a48fcec97fb, type: 2}
+  outlineMaterial: {fileID: 0}
   spawnPoint: {fileID: 501330181}
   playPoint: {fileID: 496156036}
   isHuman: 0
@@ -4858,7 +4861,7 @@ PrefabInstance:
     - target: {fileID: 5074650423478740963, guid: b5b27c5c699ed5d48af98b67c465d397, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: bd0d1c4c7eb2e0e41ac6b133800ba3a2, type: 2}
+      objectReference: {fileID: 2100000, guid: 83d96f2dd1992d241908feafe11c76c3, type: 2}
     - target: {fileID: 5457492212729626261, guid: b5b27c5c699ed5d48af98b67c465d397, type: 3}
       propertyPath: m_Materials.Array.size
       value: 2
@@ -5369,6 +5372,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HandManager
   splineContainer: {fileID: 1143228074}
   cardPrefabs: {fileID: 11400000, guid: 9215e97d8f350a8499e87a48fcec97fb, type: 2}
+  outlineMaterial: {fileID: 2100000, guid: 83d96f2dd1992d241908feafe11c76c3, type: 2}
   spawnPoint: {fileID: 501330181}
   playPoint: {fileID: 496156036}
   isHuman: 1
