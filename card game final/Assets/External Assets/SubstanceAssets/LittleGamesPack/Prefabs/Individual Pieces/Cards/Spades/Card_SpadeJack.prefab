@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5131108814099211660}
   - component: {fileID: 6976545375235772742}
   - component: {fileID: 8579426215254822340}
+  - component: {fileID: -3797318507118952964}
   m_Layer: 0
   m_Name: Card_SpadeJack
   m_TagString: Untagged
@@ -112,3 +113,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13320136, y: 0.19488749, z: 0.00035490954}
   m_Center: {x: 0.00000011920929, y: -3.5527137e-15, z: -9.704355e-16}
+--- !u!114 &-3797318507118952964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8922008535558860947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e30cb7e11d4847912e7e7e4935b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverOutline
+  renderer: {fileID: 0}
+  outlineProperty: Outline Thickness
+  outlineOn: 0

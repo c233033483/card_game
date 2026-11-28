@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 755163617746705595}
   - component: {fileID: 3287088996358269041}
   - component: {fileID: 4206225330666812663}
+  - component: {fileID: -6926304654063620438}
   m_Layer: 0
   m_Name: Card_Club3
   m_TagString: Untagged
@@ -112,3 +113,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13320129, y: 0.1948876, z: 0.00035492567}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-6926304654063620438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3935840920983308708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e30cb7e11d4847912e7e7e4935b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverOutline
+  renderer: {fileID: 0}
+  outlineProperty: Outline Thickness
+  outlineOn: 0

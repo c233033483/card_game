@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8959850938949494949}
   - component: {fileID: 6607695158233799791}
   - component: {fileID: 5508652336030580965}
+  - component: {fileID: 8727619399139499510}
   m_Layer: 0
   m_Name: Card_Diamond10
   m_TagString: Untagged
@@ -112,3 +113,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13320136, y: 0.19488752, z: 0.00035491234}
   m_Center: {x: 0.000000029802322, y: 0, z: 1.8006836e-15}
+--- !u!114 &8727619399139499510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4662285324296633786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e30cb7e11d4847912e7e7e4935b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverOutline
+  renderer: {fileID: 0}
+  outlineProperty: Outline Thickness
+  outlineOn: 0

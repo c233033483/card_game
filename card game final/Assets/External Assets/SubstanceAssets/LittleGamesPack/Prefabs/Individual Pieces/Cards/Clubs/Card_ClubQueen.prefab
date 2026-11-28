@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3344727303483854147}
   - component: {fileID: 688536768557119881}
   - component: {fileID: 2184167937861412595}
+  - component: {fileID: -1469891174228485492}
   m_Layer: 0
   m_Name: Card_ClubQueen
   m_TagString: Untagged
@@ -112,3 +113,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13320136, y: 0.19488756, z: 0.00035491597}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-1469891174228485492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1337235916737730652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e30cb7e11d4847912e7e7e4935b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverOutline
+  renderer: {fileID: 0}
+  outlineProperty: Outline Thickness
+  outlineOn: 0

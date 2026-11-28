@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3247407087084941169}
   - component: {fileID: 789797634634701755}
   - component: {fileID: 2104440389623269177}
+  - component: {fileID: 2696118983852778499}
   m_Layer: 0
   m_Name: Card_DiamondJack
   m_TagString: Untagged
@@ -112,3 +113,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13320136, y: 0.19488752, z: 0.00035491234}
   m_Center: {x: 0.00000011920929, y: 0, z: 7.2027345e-15}
+--- !u!114 &2696118983852778499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293958831448521326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e30cb7e11d4847912e7e7e4935b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverOutline
+  renderer: {fileID: 0}
+  outlineProperty: Outline Thickness
+  outlineOn: 0

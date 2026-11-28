@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6100213967622832821}
   - component: {fileID: 8308199037075060351}
   - component: {fileID: 7245503041417997049}
+  - component: {fileID: -2937056290166764414}
   m_Layer: 0
   m_Name: Card_HeartKing
   m_TagString: Untagged
@@ -112,3 +113,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13320142, y: 0.19488758, z: 0.00035494438}
   m_Center: {x: -0.00000023841866, y: 0.0000076293945, z: 2.305068e-14}
+--- !u!114 &-2937056290166764414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7515482420652955562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e30cb7e11d4847912e7e7e4935b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverOutline
+  renderer: {fileID: 0}
+  outlineProperty: Outline Thickness
+  outlineOn: 0

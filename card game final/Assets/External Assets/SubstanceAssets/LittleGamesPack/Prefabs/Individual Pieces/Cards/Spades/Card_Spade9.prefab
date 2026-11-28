@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4836032805595467835}
   - component: {fileID: 7276125395730539761}
   - component: {fileID: 8302501219559356539}
+  - component: {fileID: 8462390278340173764}
   m_Layer: 0
   m_Name: Card_Spade9
   m_TagString: Untagged
@@ -112,3 +113,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13320136, y: 0.19488749, z: 0.00035490954}
   m_Center: {x: 0.00000011920929, y: -3.5527137e-15, z: -9.704355e-16}
+--- !u!114 &8462390278340173764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9221402876072953124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e30cb7e11d4847912e7e7e4935b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverOutline
+  renderer: {fileID: 0}
+  outlineProperty: Outline Thickness
+  outlineOn: 0

@@ -13,6 +13,7 @@ public class HandManager : MonoBehaviour
     [Header("References")] [SerializeField]
     private SplineContainer splineContainer;
     [SerializeField] private CardPrefabAsset cardPrefabs;
+    [SerializeField] private Material outlineMaterial;
 
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private Transform playPoint;
@@ -68,6 +69,10 @@ public class HandManager : MonoBehaviour
 
         if (isHuman)
         {
+            var hover = go.GetComponent<CardHoverOutline>();
+            if (hover == null) hover = go.AddComponent<CardHoverOutline>();
+            hover.Init(outlineMaterial);
+            
             SelectableCard selectable = go.GetComponent<SelectableCard>();
             if (selectable == null) selectable = go.AddComponent<SelectableCard>();
             selectable.Init(cardData);

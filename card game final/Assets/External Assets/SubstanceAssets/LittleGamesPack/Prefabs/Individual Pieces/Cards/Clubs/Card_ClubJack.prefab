@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4941625649783997826}
   - component: {fileID: 7165465675631522120}
   - component: {fileID: 8408586300305174002}
+  - component: {fileID: -5818428167094791488}
   m_Layer: 0
   m_Name: Card_ClubJack
   m_TagString: Untagged
@@ -112,3 +113,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13320138, y: 0.19488756, z: 0.00035490698}
   m_Center: {x: 0.0000001192093, y: -8.881784e-16, z: -8.620119e-16}
+--- !u!114 &-5818428167094791488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8678477582111002781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e30cb7e11d4847912e7e7e4935b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardHoverOutline
+  renderer: {fileID: 0}
+  outlineProperty: Outline Thickness
+  outlineOn: 0
