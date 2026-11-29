@@ -14,7 +14,11 @@ public class CardHoverOutline : MonoBehaviour
         _original = _renderer.sharedMaterials;
     }
 
-    void OnMouseEnter() => SetOutline(true);
+    void OnMouseEnter()
+    { 
+        bool canSelect = HumanTurnInput.Instance != null && HumanTurnInput.Instance.SelectionEnabled;
+        SetOutline(canSelect);
+    } 
     void OnMouseExit()  => SetOutline(false);
     void OnDisable()    => SetOutline(false);
 

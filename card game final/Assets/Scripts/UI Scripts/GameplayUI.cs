@@ -15,7 +15,8 @@ public class GameplayUI : MonoBehaviour
     [Header("Text")]
     [SerializeField] private TMP_Text turnText;      // whose turn it is
     [SerializeField] private TMP_Text feedbackText;  // what just happened
-
+    
+    [SerializeField] private float autoSetDelay = 1.5f;
     public float cardPlayingDelay;
     private RoundController _round;
     private bool _skipHandleCardPlayed;
@@ -98,6 +99,14 @@ public class GameplayUI : MonoBehaviour
     private IEnumerator ShowButtonAfterDelay(Button b)
     {
         yield return new WaitForSeconds(cardPlayingDelay);
+        
+        if (b == nextSetButton && HumanIsOut())
+        {
+            yield return new WaitForSeconds(autoSetDelay);
+            b.onClick.Invoke();   // same as the player clicking it
+            yield break;
+        }
+
         b.gameObject.SetActive(true);
     }
 
@@ -273,5 +282,12 @@ public class GameplayUI : MonoBehaviour
             case 2: return "Vice Asshole";
             default: return "Asshole";
         }
+    }
+
+    private bool HumanIsOut()
+    {
+        foreach (var p in _round.FinishOrder)
+            if (p is HumanPlayer) return true;
+        return false;
     }
 }
