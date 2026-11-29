@@ -47,6 +47,7 @@ public class GameManager : MonoBehaviour
         _round.OnTurnChange += _ => UpdateDebugHandsText();
         _round.OnPlayerPass += _ => UpdateDebugHandsText();
         _round.OnPlayerSkipped += _ => UpdateDebugHandsText();
+        _round.OnPlayerPass += p => handManagers[_players.IndexOf(p)].SetHandVisible(false);
         
         gameplayUI.Init(_round, cardPlayDuration);
     }
@@ -150,6 +151,7 @@ public class GameManager : MonoBehaviour
     {
         Pile.instance.ClearPile();
         _round.SetStart();
+        ShowAllHands();
         TryAutoNextTurn();
     }
 
@@ -238,12 +240,17 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSeconds(1f); // let the last card land
     }
-
+    
     /// <summary>
     /// Helpers for debugging
     /// </summary>
     /// <returns></returns>
 
+    private void ShowAllHands()
+    {
+        foreach (var hm in handManagers) hm.SetHandVisible(true);
+    }
+    
     private void TryAutoNextTurn()
     {
         if (_autoTurns && !turnInProgress)
