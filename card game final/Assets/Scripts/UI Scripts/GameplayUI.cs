@@ -172,6 +172,7 @@ public class GameplayUI : MonoBehaviour
     private void HandleSetClosedOut(Player p)
     {
         _closedOut = true;
+        _skipHandleCardPlayed = true;
     }
 
     private void HandleSetOver(Player winner)
@@ -190,6 +191,12 @@ public class GameplayUI : MonoBehaviour
         }
 
         StartCoroutine(ShowButtonAfterDelay(nextSetButton));
+    }
+    
+    public void HandleCardSwap(Player from, Player to, CardData card)
+    {
+        string verb = from is HumanPlayer ? " give " : " gives ";
+        Feedback(Who(from) + verb + CardName(card) + " to " + Whom(to));
     }
 
     private void HandleRoundOver(Player winner)
@@ -216,6 +223,8 @@ public class GameplayUI : MonoBehaviour
 
     // ---------- text helpers ----------
 
+    public void ShowMessage(string msg) => Feedback(msg);
+    
     private void Feedback(string msg) { feedbackText.text = msg; }
 
     private static string Who(Player p) => p is HumanPlayer ? "You" : p.playerName;
@@ -239,6 +248,8 @@ public class GameplayUI : MonoBehaviour
             default: return "three " + Plural(rank);
         }
     }
+    
+    private static string CardName(CardData c) => "the " + c.rank + " of " + c.suit;
 
     private static string Plural(string s) => s.EndsWith("x") || s.EndsWith("s") ? s + "es" : s + "s";
 

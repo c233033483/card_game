@@ -22,7 +22,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private bool turnInProgress;
     [SerializeField] private float cardPlayDuration = 0.5f;
     [SerializeField] private int roundIndex;
-
+    [SerializeField] private float swapDelay = 0.5f;
+    
     private const int PLAYERS = 4;
     private Coroutine _turnRoutine;
     
@@ -123,6 +124,14 @@ public class GameManager : MonoBehaviour
             p.SortHand();
         }
         
+        if (roundIndex > 0)
+            yield return StartCoroutine(SwapCards());
+
+        foreach (var h in handManagers)
+        {
+            h.SortHand();
+        }
+        
         _round.RoundStart();
         UpdateDebugHandsText();
         TryAutoNextTurn();
@@ -198,7 +207,6 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("Set Over, " +  winner.playerName + " wins!");
         
-        Pile.instance.ClearPile();
         UpdateDebugHandsText();
     }
 
@@ -212,6 +220,23 @@ public class GameManager : MonoBehaviour
         
         foreach (var hand in handManagers)
             hand.ClearHand();
+    }
+    
+    private IEnumerator SwapCards()
+    {
+        gameplayUI.ShowMessage("Swapping cards...");
+        yield return new WaitForSeconds(1f); // let the hands settle
+
+        foreach (Swap t in CardSwapping.StartSwap(_players))
+        {
+            gameplayUI.HandleCardSwap(_players[t.from], _players[t.to], t.card);
+            CardObject co = handManagers[t.from].MoveCard(t.card);
+            if (co != null) handManagers[t.to].ReceiveCard(co);
+
+            yield return new WaitForSeconds(swapDelay);
+        }
+
+        yield return new WaitForSeconds(1f); // let the last card land
     }
 
     /// <summary>

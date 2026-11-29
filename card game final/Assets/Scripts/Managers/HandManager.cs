@@ -83,6 +83,49 @@ public class HandManager : MonoBehaviour
     }
 
     /// <summary>
+    /// removes a card from the hand when the card swap happens.
+    /// </summary>
+    /// <param name="cardData"></param>
+    /// <returns></returns>
+    public CardObject MoveCard(CardData cardData)
+    {
+        CardObject match = _cards.Find(c => c.cardData.rank == cardData.rank && c.cardData.suit == cardData.suit); 
+        if (!match) return null;
+        
+        _cards.Remove(match);
+        match.transform.DOKill();
+
+        // strip the human-only components
+        var selectable = match.GetComponent<SelectableCard>();
+        if (selectable) Destroy(selectable);
+        var hover = match.GetComponent<CardHoverOutline>();
+        if (hover) Destroy(hover);
+
+        UpdateCardPositions(); // update hand visuals
+        return match;
+    }
+    
+    /// <summary>
+    /// takes ownership of a card from another hand when the card swap happens and flies it into place
+    /// </summary>
+    /// <param name="co"></param>
+    public void ReceiveCard(CardObject co)
+    {
+        _cards.Add(co);
+
+        if (isHuman)
+        {
+            var selectable = co.gameObject.AddComponent<SelectableCard>();
+            selectable.Init(co.cardData);
+
+            var hover = co.gameObject.AddComponent<CardHoverOutline>();
+            hover.Init(outlineMaterial);
+        }
+
+        UpdateCardPositions();
+    }
+    
+    /// <summary>
     /// Removes and destroys the visual card matching the given data, then rejigs the hand
     /// Does nothing if there is no matching card
     /// </summary>
@@ -160,6 +203,12 @@ public class HandManager : MonoBehaviour
             c.DOMove(worldPos, 0.25f);
             c.DORotateQuaternion(rot, 0.25f);
         }
+    }
+
+    public void SortHand()
+    {
+        _cards.Sort((a, b) => a.cardData.rank.CompareTo(b.cardData.rank));
+        UpdateCardPositions();
     }
 
     private float GetT(int index, int count)
