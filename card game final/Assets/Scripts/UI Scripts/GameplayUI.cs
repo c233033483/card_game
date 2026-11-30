@@ -137,7 +137,7 @@ public class GameplayUI : MonoBehaviour
             Feedback(by + "Match it with " + Describe(_round.CurrentPlay) + " or pass");
         }
         else if (human && _round.CurrentPlay == null)
-            Feedback("You're leading. Select one to three cards with the same value");
+            Feedback("You're leading. Select up to three cards of the same value");
     }
 
     private void HandleCardsPlayed(Player p, Move move)

@@ -66,6 +66,8 @@ public class GameManager : MonoBehaviour
 
     private void CreatePlayers()
     {
+        string[] playerNames = { "You", "William", "Cynthia", "Donnie" };
+        
         for (int i = 0; i < PLAYERS; i++)
         {
             Player p;
@@ -77,7 +79,7 @@ public class GameManager : MonoBehaviour
                 p = new AIPlayer { isSmart = smart };
             }
             
-            p.playerName = "Player " + (i + 1);
+            p.playerName = playerNames[i];
             _players.Add(p);
         }
     }
