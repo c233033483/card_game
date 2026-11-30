@@ -42,9 +42,9 @@ public class GameRules
     public bool IsSkip(Move move, Move currentlyDown)
     {
         if (move == null || move.IsPass) return false;
-        if (currentlyDown.Rank != Ranks.Two && IsTwoOfHearts(move)) return false; // best card, whoever placed the 2 hearts will win the set
-        if (move.Count > MAX_CARDS_IN_MOVE) return false;
         if (currentlyDown == null || currentlyDown.IsPass) return false;
+        if (currentlyDown.Rank != Ranks.Two && IsTwoOfHearts(move)) return false;
+        if (move.Count > MAX_CARDS_IN_MOVE) return false;
         if (move.Count != currentlyDown.Count) return false;
 
         foreach (var c in move.Cards)
