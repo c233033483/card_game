@@ -31,7 +31,7 @@ public class RoundController
     public Player CurrentPlayer => _players[_currentPlayerIndex];
     public Player LastSetWinner {get; private set;}
     public GameRules Rules { get; } = new GameRules();
-
+    
     private Player _lastPlayer;
     
     private bool _nextPlayerSkipped;

@@ -163,6 +163,14 @@ public class HandManager : MonoBehaviour
         seq.OnComplete(() => Destroy(go));
     }
     
+    public void SetHandVisible(bool visible)
+    {
+        if (isHuman) return;
+        
+        foreach (var c in _cards)
+            c.gameObject.SetActive(visible);
+    }
+    
     public void ClearHand()
     {
         foreach (CardObject c in _cards)
@@ -191,14 +199,14 @@ public class HandManager : MonoBehaviour
             Vector3 worldPos = sc.TransformPoint(spline.EvaluatePosition(t));
             worldPos += sc.TransformDirection(Vector3.back) * (zStep * i);
 
-            if (isHuman && HumanTurnInput.Instance.IsSelected(_cards[i].cardData))
-                worldPos += sc.TransformDirection(Vector3.up) * selectLift;
-
             Vector3 tangent = spline.EvaluateTangent(t); // local space
             float angle = Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg;
             
             Quaternion rot = sc.rotation * Quaternion.Euler(0f, 0f, angle) * Quaternion.Euler(0f, 180f, 0f);
 
+            if (isHuman && HumanTurnInput.Instance.IsSelected(_cards[i].cardData))
+                worldPos += rot * Vector3.up * selectLift;
+            
             c.DOKill();
             c.DOMove(worldPos, 0.25f);
             c.DORotateQuaternion(rot, 0.25f);
