@@ -165,6 +165,8 @@ public class HandManager : MonoBehaviour
     
     public void SetHandVisible(bool visible)
     {
+        if (isHuman) return;
+        
         foreach (var c in _cards)
             c.gameObject.SetActive(visible);
     }

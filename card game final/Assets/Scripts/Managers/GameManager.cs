@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public HandManager[] handManagers = new HandManager[PLAYERS];
     private Deck _deck;
     private RoundController _round;
+    [SerializeField] private GameObject playerHandArm;
     [SerializeField] private GameplayUI gameplayUI;
 
     private readonly List<Player> _players = new List<Player>();
@@ -149,6 +150,8 @@ public class GameManager : MonoBehaviour
     
     public void StartSet()
     {
+        playerHandArm.SetActive(true);
+            
         Pile.instance.ClearPile();
         _round.SetStart();
         ShowAllHands();

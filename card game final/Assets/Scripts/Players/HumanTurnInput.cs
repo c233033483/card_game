@@ -35,7 +35,10 @@ public class HumanTurnInput : MonoBehaviour
     public void PlayClicked() { playClicked = true; } // called by play button 
     public void PassClicked() { passClicked = true; } // called by pass button
 
-    public void InvalidPlay(string msg) { OnInvalidPlay?.Invoke(msg); }
+    public void InvalidPlay(string msg)
+    {
+        OnInvalidPlay?.Invoke(msg);
+    }
     
     public void SetSelectionEnabled(bool on)
     {
