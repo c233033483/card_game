@@ -47,7 +47,7 @@ public class HumanPlayer : Player
                 yield break;
             }
 
-            //input.InvalidPlay(WhyIllegal(move, currentPlay, mustMatch));
+            input.InvalidPlay(WhyIllegal(move, currentPlay, mustMatch));
             input.Clear(); // clear the invalid click and wait for the next one
         }
     }
